@@ -1,0 +1,311 @@
+/* 全局样式重置与基础变量 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+:root {
+    --primary: #ff7e5f;
+    --primary-dark: #eb5e41;
+    --primary-light: #ffb199;
+    --secondary: #0ba360;
+    --text-dark: #333333;
+    --text-light: #f8f9fa;
+    --background: #ffffff;
+    --background-light: #f8f9fa;
+    --card-bg: #ffffff;
+    --border-radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 标题样式 */
+.title {
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 2.2rem;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+}
+
+.api-link {
+    text-align: center;
+    color: var(--secondary);
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+.api-link a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* 搜索区域样式 */
+.search-container {
+    display: flex;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+#search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+#search-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.search-btn {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 12px 24px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* 结果标题与错误提示 */
+.result-heading {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 1.3rem;
+}
+
+.error-container {
+    background-color: #ffebee;
+    color: #b71c1c;
+    text-align: center;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+/* 菜品容器样式（水平排列） */
+.meals-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 40px;
+}
+
+.meal {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.meal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.meal img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.meal-info {
+    padding: 16px;
+}
+
+.meal-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.meal-category {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    background-color: rgba(11, 163, 96, 0.1);
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* 菜品详情弹窗 */
+.meal-details {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.meal-details-content {
+    background-color: var(--background);
+    border-radius: var(--border-radius);
+    max-width: 800px;
+    width: 100%;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.back-btn {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1rem;
+}
+
+.back-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.meal-details-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.meal-details-title {
+    color: var(--primary-dark);
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.meal-details-category {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.meal-details-category span {
+    background-color: var(--secondary);
+    color: var(--text-light);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.meal-details-instructions,
+.meal-details-ingredients {
+    margin-bottom: 25px;
+}
+
+.meal-details-instructions h3,
+.meal-details-ingredients h3 {
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 6px;
+}
+
+.meal-details-instructions p {
+    line-height: 1.8;
+    color: var(--text-dark);
+}
+
+.ingredients-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.ingredients-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+}
+
+.ingredients-list li i {
+    color: var(--secondary);
+}
+
+.youtube-link {
+    display: inline-block;
+    background-color: #ff0000;
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.youtube-link:hover {
+    background-color: #cc0000;
+}
+
+.youtube-link i {
+    margin-right: 8px;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+    .search-container {
+        flex-direction: column;
+    }
+
+    .meal-details-content {
+        padding: 20px;
+    }
+
+    .meal-details-img {
+        height: 250px;
+    }
+}
